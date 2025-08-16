@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>项目信息</title>
+
+        <style>
+            @font-face {
+                font-family: 'SmileySans';
+                src: url('../fonts/SmileySans-Oblique.otf') format("opentype");
+            }
+
+            .font-\[SmileySans\] {
+                font-family: SmileySans;
+            }
+
+            html {
+                position: relative;
+                overflow-x: hidden !important;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                color: #324e63;
+            }
+
+            a, a:hover {
+                text-decoration: none;
+            }
+
+            .wrapper {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 10px 10px 10px;
+                display: flex;
+                background-image: linear-gradient(-20deg, #ff2846 0%, #6944ff 100%);
+                @media screen and (max-width: 768px) {
+                    height: auto;
+                    min-height: 100vh;
+                    padding-top: 100px;
+                }
+            }
+
+            .project-card {
+                width: 100%;
+                min-height: 460px;
+                margin: auto;
+                box-shadow: 0 8px 60px -10px rgba(13, 28, 39, 0.6);
+                background: #fff;
+                border-radius: 12px;
+                max-width: 768px;
+                position: relative;
+            }
+
+            .project-card-head {
+                display: flex;
+                margin-bottom: 35px;
+            }
+
+            .project-card-img {
+                flex-shrink: 0;
+                width: 150px;
+                height: 150px;
+                margin-top: 50px;
+                margin-left: 50px;
+                margin-right: 50px;
+                border-radius: 50%;
+                overflow: hidden;
+                position: relative;
+                z-index: 4;
+                box-shadow: 0 5px 50px 0 rgb(108, 68, 252), 0 0 0 7px rgba(107, 74, 255, 0.5);
+
+                @media screen and (max-width: 576px) {
+                    width: 120px;
+                    height: 120px;
+                }
+
+                img {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 50%;
+                }
+            }
+
+            .project-card-head-text {
+                flex-shrink: 0;
+                margin-top: 50px;
+                max-width: 500px;
+                min-width: 500px;
+            }
+
+            .project-name {
+                text-align: center;
+                font-weight: 700;
+                font-size: 24px;
+                color: #6944ff;
+                margin-bottom: 15px;
+            }
+
+            .project-desc {
+                font-size: 18px;
+                font-weight: 500;
+                color: #324e63;
+                margin-bottom: 1rem;
+                margin-left: 3rem;
+                margin-right: 3rem;
+            }
+
+            .project-card-content {
+                margin-top: 15px;
+                padding: 0 20px 40px;
+                transition: all .3s;
+            }
+
+            .project-info,
+            .project-progress {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                margin-top: 15px;
+            }
+
+            .project-info-item,
+            .project-progress-item {
+                padding: 10px 50px;
+                min-width: 20%;
+
+                @media screen and (max-width: 768px) {
+                    padding: 10px 20px;
+                    min-width: 120px;
+                }
+            }
+
+            .project-info-title,
+            .project-progress-title {
+                font-weight: 700;
+                font-size: 27px;
+                color: #324e63;
+            }
+
+            .project-info-desc,
+            .project-progress-desc {
+                font-weight: 500;
+                margin-top: 7px;
+            }
+
+            #item-translated {
+                color: #007bff
+            }
+
+            #bar-translated {
+                background-color: #007bff;
+            }
+
+            #item-checked {
+                color: #20c997
+            }
+
+            #bar-checked {
+                background-color: #20c997;
+            }
+
+            #item-reviewed {
+                color: #28a745;
+            }
+
+            #bar-reviewed {
+                background-color: #28a745;
+            }
+
+            .project-progress-bar {
+                background-color: #e9ecef;
+                border-radius: 10px;
+                height: 0.5rem;
+            }
+
+            .project-progress-bar-overlay {
+                border-radius: 10px;
+                height: 0.5rem;
+            }
+
+            hr {
+                border: 0;
+                height: 1px;
+                width: 75%;
+                background-image: linear-gradient(to right, #ffffff, #000000, #ffffff);
+            }
+        </style>
+    </head>
+
+    <body>
+        <main>
+            <div class="wrapper">
+                <div class="project-card font-[SmileySans]">
+                    <div class="project-card-head">
+                        <div class="project-card-img">
+                            <img src="{{ project.logo }}" alt="Project Logo">
+                        </div>
+
+                        <div class="project-card-head-text">
+                            <div class="project-name">
+                                {{ project.name }}
+                                <span style="font-size: 1rem; color: #d93171"> #{{ project.id }}</span>
+                                <span style="font-size: 1rem; color: #007bff" class="project-members">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
+                                        <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                                        <path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/>
+                                        <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+                                    </svg>
+                                    {{ project.members }}
+                                </span>
+                            </div>
+
+                            <div class="project-desc">{{ project.desc }}</div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="project-card-content">
+                        <div class="project-progress">
+                            <div class="project-progress-item" id="item-translated">
+                                <div class="project-progress-title" id="title-translated">{{ project.stats.translated }}/{{ project.stats.total }}</div>
+                                <div class="project-progress-bar">
+                                    <div class="project-progress-bar-overlay" id="bar-translated" style="width: {{ project.stats.tp*100 }}%"></div>
+                                </div>
+                                <div class="project-progress-desc" id="desc-translated">翻译率 ({{ "{0:.2%}".format(project.stats.tp) }})</div>
+                            </div>
+
+                            <div class="project-progress-item" id="item-checked">
+                                <div class="project-progress-title" id="title-checked">{{ project.stats.checked }}/{{ project.stats.total }}</div>
+                                <div class="project-progress-bar">
+                                    <div class="project-progress-bar-overlay" id="bar-checked" style="width: {{ project.stats.cp*100 }}%"></div>
+                                </div>
+                                <div class="project-progress-desc" id="desc-checked">检查率 ({{ "{0:.2%}".format(project.stats.cp) }})</div>
+                            </div>
+
+                            <div class="project-progress-item" id="item-reviewed">
+                                <div class="project-progress-title" id="title-reviewed">{{ project.stats.reviewed }}/{{ project.stats.total }}</div>
+                                <div class="project-progress-bar">
+                                    <div class="project-progress-bar-overlay" id="bar-reviewed" style="width: {{ project.stats.rp*100 }}%"></div>
+                                </div>
+                                <div class="project-progress-desc" id="desc-reviewed">审核率 ({{ "{0:.2%}".format(project.stats.rp) }})</div>
+                            </div>
+                        </div>
+
+                        <div class="project-info">
+                            <div class="project-info-item">
+                                <div class="project-info-title">{{ project.termsCount }}</div>
+                                <div class="project-info-desc">术语</div>
+                            </div>
+
+                            <div class="project-info-item">
+                                <div class="project-info-title">{{ project.filesCount }}</div>
+                                <div class="project-info-desc">文件</div>
+                            </div>
+
+                            <div class="project-info-item">
+                                <div class="project-info-title">{{ project.issuesCount }}</div>
+                                <div class="project-info-desc">讨论</div>
+                            </div>
+
+                            <div class="project-info-item">
+                                <div class="project-info-title">
+                                    {% if project.taskCount %}
+                                        {{ project.taskCount }}
+                                    {% else %}
+                                         无
+                                    {% endif %}
+                                </div>
+                                <div class="project-info-desc">任务</div>
+                            </div>
+
+                            <div class="project-info-item">
+                                <div class="project-info-title">{{ project.announcementsCount }}</div>
+                                <div class="project-info-desc">公告</div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="credits" style="text-align: center;">
+                            <span>Generated by 可爱小纨素 ©2023 & </span>
+                            <img src="https://nonebot.dev/logo.png" style="width: 1rem; height: 1rem;">
+                            <span style="color: #ea5252">None</span><span style="">Bot</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
