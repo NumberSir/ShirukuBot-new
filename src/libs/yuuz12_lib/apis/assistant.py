@@ -1,14 +1,12 @@
-import httpx
-
 from ._api import Yuuz12Api
 
 
 class Assistant(Yuuz12Api):
-    def __init__(self, client: httpx.AsyncClient):
+    def __init__(self, **kwargs):
         super().__init__(
-            client=client,
             nodes=["Assistant", "Qwen"],
-            key_name="Assistant_Qwen"
+            key_name="Assistant_Qwen",
+            **kwargs
         )
 
 

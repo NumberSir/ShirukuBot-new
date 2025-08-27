@@ -1,13 +1,11 @@
-import httpx
-
 from ._api import Yuuz12Api
 
 
 class Email(Yuuz12Api):
-    def __init__(self, client: httpx.AsyncClient):
+    def __init__(self):
         super().__init__(
-            client=client,
-            nodes=["email"]
+            nodes=["email"],
+            **kwargs
         )
 
 

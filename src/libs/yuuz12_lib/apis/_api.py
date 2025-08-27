@@ -10,7 +10,7 @@ class Yuuz12Api:
     BASE_URL_BOT = "https://bot.miku.chat/api"
     BASE_URL_FST = "https://skin.fstmc.top/api"
 
-    def __init__(self, client: httpx.AsyncClient, version: int = config.api_version, nodes: list[str] = None, key_name: str = None):
+    def __init__(self, client: httpx.AsyncClient = httpx.AsyncClient(), version: int = config.api_version, nodes: list[str] = None, key_name: str = None):
         self._client = client
 
         self._version = version

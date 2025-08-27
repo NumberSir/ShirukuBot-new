@@ -21,4 +21,4 @@ __all__ = [
 
 
 if __name__ == '__main__':
-    print(config)
+    print(config.model_dump())
