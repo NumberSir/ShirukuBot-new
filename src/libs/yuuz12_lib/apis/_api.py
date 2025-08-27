@@ -4,6 +4,7 @@ from json import JSONDecodeError
 import httpx
 
 from ..config import config
+from ..models import ResponseModel
 
 
 class Yuuz12Api:
@@ -19,6 +20,7 @@ class Yuuz12Api:
 
         self._key_name: str = key_name
         self._response: httpx.Response = None
+        self._model: ResponseModel = None
         self._raw_content: bytes = None
         self._raw_json: dict = {}
         self._raw_code: int = None
@@ -47,6 +49,7 @@ class Yuuz12Api:
                     self._result_json = self._raw_json[self._key_name]
                     self._raw_code = self._raw_json["code"]
                     self._raw_msg = self._raw_json["msg"]
+                    self._model = ResponseModel.model_validate(self._raw_json)
             except (UnicodeDecodeError, KeyError, JSONDecodeError) as e:  # 无 json
                 self._raw_json = {}
                 self._result_json = {}
@@ -59,6 +62,10 @@ class Yuuz12Api:
     @property
     def response(self) -> httpx.Response:
         return self._response
+
+    @property
+    def model(self) -> ResponseModel:
+        return self._model
 
     @property
     def raw(self) -> bytes:

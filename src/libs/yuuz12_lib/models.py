@@ -17,6 +17,7 @@ class UserModel(BaseModel, extra="allow"):
     telegram_name: str | None = Field(default=None, description="tg名称")
     osu_name: str | None = Field(default=None, description="osu名称")
     osu_mode: str | None = Field(default=None, description="osu模式")
+    fst_email: str | None = Field(default=None, description="fst账号的邮箱")
     favorability: float | None = Field(default=None, description="好感度")
     coin: int | None = Field(default=None, description="硬币数")
     check_in_time_last: date | None = Field(default=None, description="上次签到日期，YYYY-MM-DD")

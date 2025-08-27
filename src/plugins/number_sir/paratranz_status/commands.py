@@ -3,8 +3,7 @@ from nonebot_plugin_alconna import (
     Args,
     Subcommand,
     Option,
-    Field,
-)
+    Field, )
 
 
 subcommand_project = Subcommand(
@@ -12,7 +11,7 @@ subcommand_project = Subcommand(
     # 查询信息
     Subcommand(
         "info",
-        Args["project?#项目ID/项目昵称", int | str, Field(completion=lambda: "请输入要查询的项目ID/项目昵称")],
+        Args["project?#项目ID/项目昵称", int | str, Field(completion=lambda: "请输入要查询的项目ID/项目昵称")]["project_id?#项目ID", int, Field(completion=lambda: "请输入想要查询项目的id")],
         alias=["查询", "进度", "信息", "-i"],
         help_text="查询Paratranz项目信息",
     ),
