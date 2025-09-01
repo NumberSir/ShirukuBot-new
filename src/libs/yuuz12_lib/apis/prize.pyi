@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class Prize:
     """抽奖"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """投入通用货币"""
     async def insert_coins(self, qq: int, quantity: int): ...
     """获取奖池内所有通用货币"""

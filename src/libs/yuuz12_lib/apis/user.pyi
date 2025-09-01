@@ -1,9 +1,11 @@
 from typing import overload
 
+from ..models import ResponseModel
+
 
 class User:
     """用户类"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """新建用户"""
     async def insert_user(self, qq: int, group: int = 1): ...
     """获取用户数据"""
@@ -59,7 +61,7 @@ class User:
 
 class UserCheck:
     """用户签到类"""
-    def __init__(self, client): ...
+    def __init__(self, **kwargs): ...
     """生成每日签到图"""
     async def get(self, qq: int, favorability: float = 1, coin: int = 5): ...
     """上传每日签到图头图"""

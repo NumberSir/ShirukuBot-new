@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class Email:
     """邮件"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """桐乃"""
     async def Kirino(self, qq: int, title: str, body: str, *, method: str = "POST"): ...
     """纨素"""

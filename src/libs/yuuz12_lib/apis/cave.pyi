@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class Cave:
     """回声洞"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """随机获取回声"""
     async def get_cave(self): ...
     """传入回声"""

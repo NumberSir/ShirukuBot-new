@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class BaiduCensor:
     """百度相关"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """图片色情内容审核"""
     async def censor(self, imgurl: str): ...
 

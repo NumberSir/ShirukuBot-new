@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class Assistant:
     """AI聊天相关"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """通义千问 - 长崎soyo"""
     async def Nagasaki_Soyo(self, user: str): ...
 

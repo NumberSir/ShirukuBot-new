@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class Bangumi:
     """番剧搜索"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """搜索"""
     async def subject_search(self, keyword: str): ...
 

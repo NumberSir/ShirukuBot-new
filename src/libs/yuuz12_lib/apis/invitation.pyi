@@ -1,6 +1,8 @@
+from ..models import ResponseModel
+
 class Invitation:
     """邀请码相关"""
-    def __init__(self): ...
+    def __init__(self, **kwargs): ...
     """获取邀请码"""
     async def obtain_invitation_codes(self, qq: int): ...
     """查询邀请码"""
