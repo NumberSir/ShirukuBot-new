@@ -2,6 +2,7 @@
 from json import JSONDecodeError
 
 import httpx
+from loguru import logger
 
 from ..config import config
 from ..models import ResponseModel
@@ -41,6 +42,7 @@ class Yuuz12Api:
                 case _:
                     raise TypeError(f"Unsupported method {method} in API call")
 
+            logger.info(f"API called: {response.url}")
             self._response = response
             self._raw_content = self.response.content
             try:
