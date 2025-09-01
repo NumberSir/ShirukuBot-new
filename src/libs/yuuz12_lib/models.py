@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import date, datetime
 
 from pydantic import BaseModel, Field
 
@@ -10,6 +10,11 @@ class AssistantModel(BaseModel, extra="allow"):
 
 class UserModel(BaseModel, extra="allow"):
     """用户数据"""
+    class BadgeModel(BaseModel, extra="allow"):
+        """徽章"""
+        Enable: list[str] | None = Field(default=None)
+        Disable: list[str] | None = Field(default=None)
+
     qq: int | None = Field(default=None, description="qq号")
     id: int | None = Field(default=None, description="用户id，按注册顺序排列")
     name: str | None = Field(default=None, description="用户昵称")
@@ -28,6 +33,7 @@ class UserModel(BaseModel, extra="allow"):
     registered_time: datetime | None = Field(default=None, description="注册时间，YYYY-MM-DD hh:mm:ss")
     registered_timestamp: datetime | None = Field(default=None, description="注册时间戳")
     item: dict | None = Field(default_factory=dict, description="道具")
+    badge: BadgeModel | None = Field(default=None, description="徽章")
 
     all_user_coin: int | None = Field(default=None, description="所有用户硬币之和")
 
