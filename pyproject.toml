@@ -1,0 +1,36 @@
+[project]
+name = "shirukubot-new"
+version = "0.1.0"
+description = "shirukubot-new"
+readme = "README.md"
+requires-python = ">=3.9, <4.0"
+
+[tool.nonebot]
+package-mode = false
+adapters = [
+    {name = "OneBot V11", module_name = "nonebot.adapters.onebot.v11"},
+]
+plugins = [
+    "nonebot_plugin_apscheduler",
+    "nonebot_plugin_localstore",
+    "nonebot_plugin_alconna",
+    "nonebot_plugin_htmlrender",
+    "nonebot_plugin_datastore"
+]
+plugin_dirs = [
+    "src/libs",
+    "src/plugins/number_sir",
+    "src/plugins/yuuz12"
+]
+builtin_plugins = ["echo"]
+
+[tool.poetry.dependencies]
+sentry-sdk = "^2.32.0"
+jinja2 = "^3.1.6"
+loguru = "^0.7.3"
+pipx = "^1.7.1"
+nb-cli = "^1.4.2"
+nonebot2 = "^2.4.2"
+pydantic-settings = "^2.10.1"
+pytest = "^8.4.1"
+pytest-asyncio = "^1.1.0"
