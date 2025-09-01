@@ -59,7 +59,7 @@ class ParatranzProjectExtraModel(BaseModel, extra="allow"):
     creditLink: str | None = Field(default=None)
     hasTranslation: bool | None = Field(default=None)
 
-    json: bool | None = Field(default=None)
+    json_: bool | None = Field(default=None, alias="json")
     chars: bool | None = Field(default=None)
     task: bool | None = Field(default=None)
     titles: list[str] | None = Field(default_factory=list)
@@ -94,7 +94,7 @@ class ParatranzProjectStatsModel(BaseModel, extra="allow"):
 
 class ParatranzProjectFormatsModel(BaseModel, extra="allow"):
     csv: str | None = Field(default=None)
-    json: str | None = Field(default=None)
+    json_: str | None = Field(default=None, alias="json")
     txt: str | None = Field(default=None)
     po: str | None = Field(default=None)
     pot: str | None = Field(default=None)
