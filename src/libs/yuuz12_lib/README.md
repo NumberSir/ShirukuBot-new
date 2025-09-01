@@ -16,15 +16,17 @@ API_KEY_V2=your_api_key  # v2 API 密钥
 ```python
 import asyncio
 import httpx
-from src.libs.yuuz12_lib.apis import User
-from src.libs.yuuz12_lib.models import UserModel
+from yuuz12_lib.apis import User
+from yuuz12_lib.models import UserModel, ResponseModel
 
 async def main():
     async with httpx.AsyncClient() as client:
         """实例化 API 类"""
-        user = User(client)
+        user = User(client=client)
         # 若 API 版本为 v1:
         # user = User(client, version=1)
+        # client 参数可省略传入，此时无需显性写出 async with httpx.AsyncClient()：
+        # user = User()
         
         """调用 API 方法，需显示传入关键字参数"""
         await user.get_user_info(qq=1234567)
@@ -39,6 +41,12 @@ async def main():
         user.error: bool
         
         """以下值仅在该 API 有 json 格式返回信息时才有意义，否则均为 None 或空字典"""
+        """获取 API 响应映射到的模型，默认为 None"""
+        user.model: ResponseModel
+        
+        """获取 API 响应中该分类接口映射到的模型，默认为 None"""
+        user.model.user: UserModel
+        
         """获取 API json 格式返回信息，默认为空字典"""
         user.raw_data: dict
         
@@ -60,18 +68,20 @@ if __name__ == "__main__":
 """调用随机选择回声洞中回声信息"""
 import asyncio
 import httpx
+from datetime import date
 from yuuz12_lib.apis import Cave
+from yuuz12_lib.models import CaveModel
 
 
 async def main():
     async with httpx.AsyncClient() as client:
-        cave = Cave(client)
+        cave = Cave(client=client)
         await cave.get_cave()
         
-    data: dict = cave.data
-    qq: int = data["qq"]
-    string: str = data["string"]
-    time: str = data["time"]
+    cave_model: CaveModel = cave.model.cave
+    qq: int = cave_model.qq
+    string: str = cave_model.string
+    time: date = cave_model.time
 
 if __name__ == '__main__':
     asyncio.run(main())
@@ -86,7 +96,7 @@ from yuuz12_lib.models import UserModel
 
 async def main():
     async with httpx.AsyncClient() as client:
-        check = UserCheck(client)
+        check = UserCheck(client=client)
         await check.get(qq=1234567, favorability=1, coin=5)
     
     image_binary: bytes = check.raw
